@@ -1,0 +1,832 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Matheus DS Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Identidade Matheus DS Design, versão 01: neutros com um ponto de energia em azul cobalto. Space Grotesk nos títulos, Inter nos textos, IBM Plex Mono nos rótulos. Os dois módulos do logotipo viram molduras e pontos de apoio. Grid de 8 px e bordas arredondadas. */
+:root {
+  --paper: #F0F0ED;
+  --sheet: #FFFFFF;
+  --ink: #0A0A0A;
+  --ink-2: #5E605F;
+  --rule: #DCDCD7;
+  --module: #7C7E7D;
+  --accent: #2454FF;
+  --accent-text: #2454FF;
+  --chip-on-bg: #0A0A0A;
+  --chip-on-fg: #FFFFFF;
+  --chip-edge: rgba(10, 10, 10, 0.14);
+  --band-bg: #2454FF;
+  --band-fg: #FFFFFF;
+  --band-muted: #DCE4FF;
+  --band-rule: rgba(255, 255, 255, 0.32);
+  --lb-bg: #0A0A0A;
+  --lb-fg: #F0F0ED;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --wrap: 1240px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0A0A0A; --sheet: #161616; --ink: #F0F0ED; --ink-2: #A7A9AC; --rule: #2A2A2A; --module: #A7A9AC;
+    --accent: #2454FF; --accent-text: #7C9AFF; --chip-on-bg: #F0F0ED; --chip-on-fg: #0A0A0A;
+    --chip-edge: rgba(255, 255, 255, 0.16);
+    --band-bg: #2454FF; --band-fg: #FFFFFF; --band-muted: #DCE4FF; --band-rule: rgba(255, 255, 255, 0.32);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+    --paper: #0A0A0A; --sheet: #161616; --ink: #F0F0ED; --ink-2: #A7A9AC; --rule: #2A2A2A; --module: #A7A9AC;
+    --accent: #2454FF; --accent-text: #7C9AFF; --chip-on-bg: #F0F0ED; --chip-on-fg: #0A0A0A;
+    --chip-edge: rgba(255, 255, 255, 0.16);
+    --band-bg: #2454FF; --band-fg: #FFFFFF; --band-muted: #DCE4FF; --band-rule: rgba(255, 255, 255, 0.32);
+    color-scheme: dark;
+}
+
+/* Logotipo: versão preta no tema claro, versão clara no escuro */
+.logo-on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-on-light { display: none; }
+  :root:not([data-theme="light"]) .logo-on-dark { display: block; }
+}
+:root[data-theme="dark"] .logo-on-light { display: none; }
+:root[data-theme="dark"] .logo-on-dark { display: block; }
+
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.label {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0;
+}
+.mods { display: block; flex: none; color: var(--accent); }
+
+/* Top bar */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.brand img { width: 36px; height: 36px; border-radius: 8px; display: block; }
+.nav { display: flex; gap: clamp(12px, 3vw, 28px); }
+.nav a { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--ink-2); padding-block: 6px; }
+.nav a:hover { color: var(--accent-text); }
+
+/* Hero */
+.hero { padding-block: clamp(40px, 8vw, 104px) clamp(32px, 5vw, 64px); }
+.masthead { margin: 24px 0 0; max-width: 880px; }
+.masthead img { width: 100%; height: auto; }
+.hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: end;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.statement {
+  margin: 0 0 16px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+.tagline {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.hero-side { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.creds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--mono); font-size: 0.78rem; line-height: 1.45; color: var(--ink-2); letter-spacing: 0.02em; }
+.creds li:first-child { color: var(--accent-text); }
+
+/* Index */
+.works { padding-block: 0 clamp(40px, 7vw, 88px); }
+.works-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-btn {
+  font-family: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip-btn .n { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-2); }
+.chip-btn:hover { border-color: var(--ink-2); }
+.chip-btn[aria-pressed="true"] { background: var(--chip-on-bg); color: var(--chip-on-fg); border-color: var(--chip-on-bg); }
+.chip-btn[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+
+.proof { position: relative; padding: clamp(16px, 2.4vw, 32px); background: var(--sheet); border-radius: var(--r-lg); }
+.index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px) clamp(12px, 2vw, 24px); }
+.card a { display: grid; gap: 4px; text-decoration: none; }
+.frame { display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--paper); margin-bottom: 8px; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card a:hover .frame img { transform: scale(1.04); }
+.card a:hover .card-name { color: var(--accent-text); }
+.card-name { font-family: var(--display); font-weight: 500; font-size: clamp(0.92rem, 1.7vw, 1.15rem); line-height: 1.2; transition: color .2s; }
+.card-cat { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); line-height: 1.3; }
+.proof-cap { margin-top: 16px; text-align: right; }
+.index .card { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.index .card:nth-child(2) { animation-delay: .05s; } .index .card:nth-child(3) { animation-delay: .1s; }
+.index .card:nth-child(4) { animation-delay: .15s; } .index .card:nth-child(5) { animation-delay: .2s; } .index .card:nth-child(6) { animation-delay: .25s; }
+@keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
+
+/* Cases */
+.case { border-top: 1px solid var(--rule); padding-block: clamp(48px, 8vw, 104px); scroll-margin-top: 72px; }
+.case-head { display: grid; gap: 8px; margin-bottom: clamp(24px, 3vw, 32px); }
+.case-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.case-sub { margin: 0; font-size: clamp(1rem, 1.5vw, 1.15rem); color: var(--ink-2); }
+.cat { color: var(--accent-text); }
+
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 16px); }
+.gallery + .gallery { margin-top: clamp(8px, 1.6vw, 16px); }
+.shot {
+  display: block; width: 100%; padding: 0; margin: 0;
+  border: 0; border-radius: var(--r-md); overflow: hidden; background: var(--sheet);
+  cursor: zoom-in; line-height: 0;
+}
+.shot img { display: block; width: 100%; height: auto; }
+.shot:hover img { opacity: .94; }
+.shot.full { grid-column: span 6; }
+.shot.half { grid-column: span 3; }
+.shot.third { grid-column: span 2; }
+
+.case-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  margin-block: clamp(32px, 4vw, 56px);
+}
+.prose { min-width: 0; }
+.prose p { margin: 0 0 1em; max-width: 62ch; font-size: 1.0625rem; line-height: 1.68; }
+.spec { min-width: 0; background: var(--sheet); border-radius: var(--r-md); padding: 24px; display: grid; gap: 24px; align-content: start; }
+.spec-block { display: grid; gap: 10px; }
+.spec .label { color: var(--accent-text); }
+.deliv { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.45; }
+.deliv li { display: flex; gap: 10px; }
+.deliv li::before { content: ""; width: 9px; height: 7px; margin-top: 0.5em; border: 2px solid var(--accent); border-radius: 2px; flex: none; }
+.swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px 10px; }
+.swatches li { display: grid; gap: 2px; }
+.chip { display: block; height: 36px; border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--chip-edge); margin-bottom: 4px; }
+.sw-name { font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
+.sw-hex { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.app-link { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.app-link:hover { color: var(--ink); }
+.fonts { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.split .case-body { grid-template-columns: minmax(0, 1fr); margin-block: 0; }
+.media { display: grid; gap: clamp(8px, 1.6vw, 16px); max-width: 560px; }
+.media-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+.split + .gallery { margin-top: clamp(32px, 4vw, 56px); }
+.split.split-wide { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+
+/* About */
+.about { border-top: 1px solid var(--rule); padding-block: clamp(56px, 9vw, 112px); scroll-margin-top: 72px; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 5vw, 72px); }
+.sec-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.025em; }
+.steps { list-style: none; margin: clamp(40px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--sheet); border-radius: var(--r-md); padding: 24px; display: grid; gap: 8px; align-content: start; }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--mono); font-size: 0.78rem; color: var(--accent-text); }
+.steps h3 { margin: 0; font-family: var(--display); font-size: 1.25rem; font-weight: 500; }
+.steps p { margin: 0; font-size: 0.96rem; line-height: 1.55; color: var(--ink-2); }
+
+/* Contact */
+.contact { background: var(--band-bg); color: var(--band-fg); padding-block: clamp(56px, 9vw, 112px); scroll-margin-top: 72px; position: relative; overflow: hidden; }
+.contact .mods-big { position: absolute; right: max(16px, calc((100vw - var(--wrap)) / 2 + 16px)); top: clamp(48px, 8vw, 96px); width: clamp(72px, 12vw, 150px); height: auto; color: rgba(255, 255, 255, 0.9); }
+.contact .contact-lead, .contact .channels dt { color: var(--band-muted); }
+.contact .channels div { border-top-color: var(--band-rule); }
+.contact .channels a { color: var(--band-fg); border-bottom-color: var(--band-rule); }
+.contact .channels a:hover { color: var(--band-fg); border-bottom-color: var(--band-fg); }
+.contact :focus-visible { outline-color: var(--band-fg); }
+.contact-title { margin: 0 0 16px; font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 6.5vw, 5rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; max-width: 14ch; position: relative; }
+.contact-lead { margin: 0; font-size: 1.1rem; position: relative; }
+.channels { margin: clamp(32px, 4vw, 48px) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; position: relative; }
+.channels a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.channels div { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 4px; min-width: 0; }
+.channels dt { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.channels dd { margin: 0; font-family: var(--display); font-size: 1.1rem; font-weight: 500; overflow-wrap: anywhere; }
+
+.foot { border-top: 1px solid var(--rule); padding-block: 24px 32px; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+/* Lightbox */
+.lb {
+  border: 0; padding: 0; margin: 0;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  background: var(--lb-bg); color: var(--lb-fg);
+}
+.lb::backdrop { background: rgba(10, 10, 10, 0.92); }
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.lb-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 10px;
+}
+.lb-count { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; color: #A7A9AC; }
+.lb-stage { display: flex; align-items: center; justify-content: center; min-height: 0; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.lb-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+}
+.lb-cap { margin: 0; font-size: 0.95rem; line-height: 1.45; color: #C9CACC; max-width: 70ch; min-width: 0; }
+.lb-btn {
+  font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--lb-fg); background: transparent; border: 1px solid #3A3A3A; border-radius: var(--r-sm);
+  min-height: 44px; min-width: 44px; padding: 0 16px; cursor: pointer;
+}
+.lb-btn:hover { border-color: var(--lb-fg); }
+.lb-nav { display: flex; gap: 8px; flex: none; }
+
+/* Categorias */
+.works-hint { color: var(--ink-2); }
+.cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px) clamp(16px, 2.4vw, 32px); }
+.cat-item { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.cat-btn { all: unset; box-sizing: border-box; display: grid; gap: 4px; width: 100%; cursor: pointer; }
+.cat-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-md); }
+.cat-frame { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--paper); margin: 0 0 12px; }
+.cat-frame img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.cat-frame.stack { margin-top: 10px; margin-right: 10px; }
+.cat-frame.stack::before, .cat-frame.stack::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-md); border: 1px solid var(--rule); background: var(--sheet); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.cat-frame.stack::before { transform: translate(10px, -10px); }
+.cat-frame.stack::after { transform: translate(5px, -5px); }
+.cat-btn:hover .cat-frame img { transform: translateY(-2px); }
+.cat-btn:hover .cat-frame.stack::before { transform: translate(14px, -14px); }
+.cat-btn:hover .cat-frame.stack::after { transform: translate(7px, -7px); }
+.cat-name { font-family: var(--display); font-weight: 500; font-size: clamp(1.05rem, 1.9vw, 1.3rem); line-height: 1.2; transition: color .2s; }
+.cat-btn:hover .cat-name { color: var(--accent-text); }
+.cat-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+.cat-go { color: var(--accent-text); }
+
+.list-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: clamp(16px, 2.4vw, 32px); }
+.back-btn { font-family: var(--text); font-size: 0.88rem; font-weight: 500; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-sm); padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.back-btn:hover { border-color: var(--ink-2); }
+.list-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.02em; outline: none; }
+
+/* Painel do projeto */
+.pm { border: 0; padding: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.pm::backdrop { background: rgba(10, 10, 10, 0.5); }
+.pm[open] { animation: pm-in .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes pm-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.pm-bar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top, 0px); }
+.pm-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 10px; }
+.pm-actions { display: flex; gap: 8px; }
+.pm-btn { color: var(--ink); border-color: var(--rule); background: var(--sheet); }
+.pm-btn:hover { border-color: var(--ink-2); }
+.pm-body .case { border-top: 0; padding-block: clamp(24px, 4vw, 48px) clamp(32px, 5vw, 56px); }
+.pm-cta { background: var(--band-bg); color: var(--band-fg); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pm-cta-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: clamp(28px, 4vw, 40px); }
+.pm-cta-text { margin: 0; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.2; max-width: 30ch; }
+.pm-cta-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--r-sm); background: var(--band-fg); color: var(--band-bg); font-weight: 600; text-decoration: none; }
+.pm-cta-btn:hover { background: var(--band-muted); }
+.pm-cta :focus-visible { outline-color: var(--band-fg); }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-row, .case-body, .split, .split.split-wide, .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .media { max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cat-meta { flex-direction: column; gap: 2px; }
+  .pm-bar-in { flex-wrap: nowrap; }
+  .pm-bar-in .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .pm-btn { padding: 0 12px; font-size: 0.9rem; }
+  .pm-w { display: none; }
+  .shot.half, .shot.third { grid-column: span 6; }
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-cat { display: none; }
+  .channels { grid-template-columns: minmax(0, 1fr); }
+  .proof-cap { text-align: left; }
+  .nav a[href="#trabalhos"] { display: none; }
+  .brand span { display: none; }
+  .contact .mods-big { display: none; }
+}
+@media (max-width: 420px) {
+  .steps, .channels { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio" aria-label="Matheus DS Design, voltar ao início">
+      <img src="img/ds-avatar-v3.webp" alt="" width="36" height="36">
+      <span>Matheus D.S / Design</span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero wrap" aria-labelledby="nome">
+    <p class="label">Portfólio · Rio de Janeiro · 2026</p>
+    <h1 class="masthead" id="nome"><img class="logo-on-light" src="img/logo-preto-v2.webp" alt="Matheus D.S Design" width="2400" height="378"><img class="logo-on-dark" src="img/logo-branco-v2.webp" alt="Matheus D.S Design" width="2400" height="378"></h1>
+    <div class="hero-row">
+      <div>
+        <p class="statement">Do briefing ao arquivo final.</p>
+        <p class="tagline">Sou designer no Rio de Janeiro. Trabalho com identidade visual, aplicativos e interfaces, capas e ilustração, campanhas publicitárias e stands para eventos. Tenho formação em design, UX e marketing estratégico, então cuido tanto da ideia quanto da peça pronta.</p>
+      </div>
+      <div class="hero-side">
+        <ul class="creds" aria-label="Formação">
+          <li>Design · ESPM-RJ</li>
+          <li>Pós em UX Design · PUC-RS</li>
+          <li>Master em Marketing Estratégico · ESPM-RJ</li>
+        </ul>
+        <svg class="mods" width="48" height="38" viewBox="0 0 40 32" aria-hidden="true"><rect x="3" y="3" width="34" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="works wrap" id="trabalhos" aria-labelledby="t-trabalhos">
+    <div class="works-head">
+      <h2 class="label" id="t-trabalhos">Trabalhos</h2>
+      <p class="label works-hint" id="works-hint"></p>
+    </div>
+    <div class="proof">
+      <div class="cat-view" id="cat-view"><ul class="cats" id="cats"></ul></div>
+      <div class="list-view" id="list-view" hidden>
+        <div class="list-head">
+          <button type="button" class="back-btn" id="back-btn"><span aria-hidden="true">←</span> Todas as categorias</button>
+          <h3 class="list-title" id="list-title" tabindex="-1"></h3>
+        </div>
+        <ul class="index"><li class="card" data-cat="digital"><a href="#fitplan"><span class="frame"><img src="img/thumb-fitplan.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">FitPlan Personal</span><span class="card-cat">Produto digital</span></a></li><li class="card" data-cat="digital"><a href="#app-jao"><span class="frame"><img src="img/thumb-jao.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">App Jão</span><span class="card-cat">Produto digital</span></a></li><li class="card" data-cat="identidade"><a href="#minas-pao"><span class="frame"><img src="img/thumb-minaspao.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Minas Pão</span><span class="card-cat">Identidade visual</span></a></li><li class="card" data-cat="revitalizacao"><a href="#rita-dantas"><span class="frame"><img src="img/thumb-rita.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Rita Dantas</span><span class="card-cat">Revitalização de marca</span></a></li><li class="card" data-cat="revitalizacao"><a href="#retailmind"><span class="frame"><img src="img/thumb-retailmind.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">RetailMind</span><span class="card-cat">Revitalização de marca</span></a></li><li class="card" data-cat="identidade"><a href="#kiru"><span class="frame"><img src="img/thumb-kiru.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">KIRU</span><span class="card-cat">Identidade visual</span></a></li><li class="card" data-cat="revitalizacao"><a href="#beatriz-ruiz"><span class="frame"><img src="img/thumb-beatriz.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Beatriz Ruiz</span><span class="card-cat">Revitalização de marca</span></a></li><li class="card" data-cat="revitalizacao"><a href="#beauty-eyes"><span class="frame"><img src="img/thumb-beauty.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Beauty Eyes Store</span><span class="card-cat">Revitalização de marca</span></a></li><li class="card" data-cat="identidade"><a href="#delirio-ilustrado"><span class="frame"><img src="img/thumb-delirio.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Delírio Ilustrado</span><span class="card-cat">Identidade visual</span></a></li><li class="card" data-cat="identidade"><a href="#glowen-academy"><span class="frame"><img src="img/thumb-glowen.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Glowen Academy</span><span class="card-cat">Identidade visual</span></a></li><li class="card" data-cat="identidade"><a href="#salitre"><span class="frame"><img src="img/thumb-salitre.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Salitre Surf Co.</span><span class="card-cat">Identidade visual</span></a></li><li class="card" data-cat="editorial"><a href="#daia"><span class="frame"><img src="img/thumb-daia-v2.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">DAIA</span><span class="card-cat">Capas e ilustração</span></a></li><li class="card" data-cat="editorial"><a href="#a-coroa-de-cinzas"><span class="frame"><img src="img/thumb-coroa-v2.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">A Coroa de Cinzas</span><span class="card-cat">Capas e ilustração</span></a></li><li class="card" data-cat="editorial"><a href="#cassia"><span class="frame"><img src="img/thumb-cassia.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Cássia</span><span class="card-cat">Capas e ilustração</span></a></li><li class="card" data-cat="editorial"><a href="#capas-romance"><span class="frame"><img src="img/thumb-romance-v2.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Doce Ruína e Maré de Sorte</span><span class="card-cat">Capas e ilustração</span></a></li><li class="card" data-cat="publicidade"><a href="#guarana-amazonia"><span class="frame"><img src="img/thumb-guarana-v2.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Guaraná da Amazônia</span><span class="card-cat">Publicidade</span></a></li><li class="card" data-cat="publicidade"><a href="#treino-de-arrepiar"><span class="frame"><img src="img/thumb-halloween-v2.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Treino de Arrepiar</span><span class="card-cat">Publicidade</span></a></li><li class="card" data-cat="eventos"><a href="#estacao-09"><span class="frame"><img src="img/thumb-stand.webp" alt="" width="1200" height="900" loading="eager" decoding="async"></span><span class="card-name">Estação 09</span><span class="card-cat">Stands e eventos</span></a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cases" id="cases" hidden>
+<article class="case" id="fitplan" data-cat="digital"><header class="case-head">
+  <p class="label cat">Produto digital</p>
+  <h3 class="case-title">FitPlan Personal</h3>
+  <p class="case-sub">App de treino e dieta · Desenhado e publicado no Lovable</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/fitplan-jornada.webp" data-alt="Jornada do app em cinco telas: boas-vindas, perfil, dieta, treino e progresso" aria-label="Ampliar: Jornada do app em cinco telas: boas-vindas, perfil, dieta, treino e progresso"><img src="img/fitplan-jornada.webp" alt="Jornada do app em cinco telas: boas-vindas, perfil, dieta, treino e progresso" width="2400" height="1500" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Um app para celular que monta um plano de dieta e treino em poucos minutos. A pessoa informa idade, peso, altura, nível de atividade e objetivo, e o app calcula o gasto calórico pela fórmula de Mifflin-St Jeor, ajusta as calorias para emagrecer, manter ou ganhar massa e divide os macronutrientes.</p><p>A dieta usa só os alimentos que a pessoa escolhe, em cinco refeições com calorias e macros de cada uma. O treino se adapta ao local (casa ou academia), aos dias disponíveis e ao nível de experiência. Dicas por objetivo, perguntas frequentes e um registro de peso e aderência fecham o ciclo.</p></div><aside class="spec" aria-label="Ficha técnica de FitPlan Personal">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Onboarding em três etapas: perfil, alimentos e treino</li><li>Cálculo de calorias e macros pela fórmula de Mifflin-St Jeor</li><li>Dieta em cinco refeições e treino de 2 a 6 dias por semana</li><li>Navegação por abas: dieta, treino, dicas, suporte e progresso</li><li>App publicado e funcionando</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#14B88F"></span><span class="sw-name">Turquesa</span><span class="sw-hex">#14B88F</span></li><li><span class="chip" style="background:#1B9898"></span><span class="sw-name">Petróleo</span><span class="sw-hex">#1B9898</span></li><li><span class="chip" style="background:#F97A1F"></span><span class="sw-name">Laranja</span><span class="sw-hex">#F97A1F</span></li><li><span class="chip" style="background:#F9FBFA"></span><span class="sw-name">Névoa</span><span class="sw-hex">#F9FBFA</span></li><li><span class="chip" style="background:#222A28"></span><span class="sw-name">Grafite</span><span class="sw-hex">#222A28</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Space Grotesk · Inter</p></div>
+  <div class="spec-block"><h4 class="label">App no ar</h4><p class="fonts"><a class="app-link" href="https://fitplan-your-guide.lovable.app" target="_blank" rel="noopener">Abrir o app ↗</a></p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/fitplan-dieta-treino.webp" data-alt="Telas de dieta com calorias e macros por refeição e de treino com séries e repetições" aria-label="Ampliar: Telas de dieta com calorias e macros por refeição e de treino com séries e repetições"><img src="img/fitplan-dieta-treino.webp" alt="Telas de dieta com calorias e macros por refeição e de treino com séries e repetições" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/fitplan-telas.webp" data-alt="Telas de preferências alimentares, preferências de treino, dicas e suporte" aria-label="Ampliar: Telas de preferências alimentares, preferências de treino, dicas e suporte"><img src="img/fitplan-telas.webp" alt="Telas de preferências alimentares, preferências de treino, dicas e suporte" width="2400" height="1500" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="app-jao" data-cat="digital"><header class="case-head">
+  <p class="label cat">Produto digital</p>
+  <h3 class="case-title">App Jão</h3>
+  <p class="case-sub">App de delivery de bebidas · UI design no Figma, 2023</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/jao-jornada.webp" data-alt="Jornada em cinco telas: abertura, home, carrinho, acompanhamento e avaliação do pedido" aria-label="Ampliar: Jornada em cinco telas: abertura, home, carrinho, acompanhamento e avaliação do pedido"><img src="img/jao-jornada.webp" alt="Jornada em cinco telas: abertura, home, carrinho, acompanhamento e avaliação do pedido" width="2400" height="1300" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Projeto final do Bootcamp UI Design com Figma. O desafio era desenhar a experiência completa de um app de pequenas entregas, que promete levar o pedido em até 30 minutos. A jornada cobre cadastro, seleção do pedido, pagamento, rastreamento da entrega e avaliação.</p><p>O processo começou pelo fluxograma da jornada e pelos wireframes, depois veio a alta fidelidade, o guia de estilo e o protótipo navegável. O cadastro tem uma etapa de acessibilidade, com opções para leitor de tela, TDAH, deficiência cognitiva e proteção contra convulsões. O acompanhamento mostra o entregador e as cinco etapas do pedido.</p></div><aside class="spec" aria-label="Ficha técnica de App Jão">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Fluxograma da jornada do usuário</li><li>Wireframes de 8 telas</li><li>11 telas em alta fidelidade</li><li>Guia de estilo com paleta, tipografia e componentes</li><li>Protótipo navegável no Figma</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#FE8390"></span><span class="sw-name">Primária</span><span class="sw-hex">#FE8390</span></li><li><span class="chip" style="background:#466889"></span><span class="sw-name">Secundária</span><span class="sw-hex">#466889</span></li><li><span class="chip" style="background:#3E4549"></span><span class="sw-name">Grafite</span><span class="sw-hex">#3E4549</span></li><li><span class="chip" style="background:#FFFFFF"></span><span class="sw-name">Branco</span><span class="sw-hex">#FFFFFF</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Work Sans</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/jao-home-pedido.webp" data-alt="Home com promoções e categorias e tela de acompanhamento com mapa, entregador e etapas do pedido" aria-label="Ampliar: Home com promoções e categorias e tela de acompanhamento com mapa, entregador e etapas do pedido"><img src="img/jao-home-pedido.webp" alt="Home com promoções e categorias e tela de acompanhamento com mapa, entregador e etapas do pedido" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/jao-guia.webp" data-alt="Guia de estilo com paleta de cores, logo, tipografia e componentes" aria-label="Ampliar: Guia de estilo com paleta de cores, logo, tipografia e componentes"><img src="img/jao-guia.webp" alt="Guia de estilo com paleta de cores, logo, tipografia e componentes" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/jao-cadastro-pagamento.webp" data-alt="Telas de login, cadastro, acessibilidade, forma de pagamento e pagamento confirmado" aria-label="Ampliar: Telas de login, cadastro, acessibilidade, forma de pagamento e pagamento confirmado"><img src="img/jao-cadastro-pagamento.webp" alt="Telas de login, cadastro, acessibilidade, forma de pagamento e pagamento confirmado" width="2400" height="1300" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/jao-processo.webp" data-alt="Fluxograma da jornada do usuário e wireframes das oito telas" aria-label="Ampliar: Fluxograma da jornada do usuário e wireframes das oito telas"><img src="img/jao-processo.webp" alt="Fluxograma da jornada do usuário e wireframes das oito telas" width="2400" height="1500" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="minas-pao" data-cat="identidade"><header class="case-head">
+  <p class="label cat">Identidade visual</p>
+  <h3 class="case-title">Minas Pão</h3>
+  <p class="case-sub">Padaria · Proposta de identidade visual completa</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/minaspao-logo.webp" data-alt="Logo principal da Minas Pão: arco de janela azul com sol dourado e pães formando serras, nome em serifa e a palavra padaria" aria-label="Ampliar: Logo principal da Minas Pão: arco de janela azul com sol dourado e pães formando serras, nome em serifa e a palavra padaria"><img src="img/minaspao-logo.webp" alt="Logo principal da Minas Pão: arco de janela azul com sol dourado e pães formando serras, nome em serifa e a palavra padaria" width="2400" height="1600" loading="eager" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O símbolo junta duas imagens da cozinha mineira: o arco de uma janela colonial e a boca de um forno a lenha. Dentro dele, um sol nasce atrás de três pães, e os pães desenham as serras de Minas.</p><p>Para a cor, escolhi o azul das janelas de Ouro Preto e Tiradentes. Ele tira a marca do marrom e do laranja que quase toda padaria usa, sem perder o jeito caseiro.</p></div><aside class="spec" aria-label="Ficha técnica de Minas Pão">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Logo vertical e horizontal, símbolo, negativo, monocromático e selo</li><li>Paleta com HEX, RGB e CMYK</li><li>Diretrizes de uso: área de proteção, tamanho mínimo e usos incorretos</li><li>Aplicações em saco kraft, fachada, cartão de visita e Instagram</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#1E3A6E"></span><span class="sw-name">Azul Colonial</span><span class="sw-hex">#1E3A6E</span></li><li><span class="chip" style="background:#C8862B"></span><span class="sw-name">Casca</span><span class="sw-hex">#C8862B</span></li><li><span class="chip" style="background:#F7F3EA"></span><span class="sw-name">Cal</span><span class="sw-hex">#F7F3EA</span></li><li><span class="chip" style="background:#3A2416"></span><span class="sw-name">Café</span><span class="sw-hex">#3A2416</span></li><li><span class="chip" style="background:#EBC35F"></span><span class="sw-name">Fubá</span><span class="sw-hex">#EBC35F</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Young Serif · Figtree</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot third" data-full="img/minaspao-variacoes.webp" data-alt="Seis variações do logo: vertical, horizontal, símbolo isolado, negativo sobre azul, monocromático e selo circular" aria-label="Ampliar: Seis variações do logo: vertical, horizontal, símbolo isolado, negativo sobre azul, monocromático e selo circular"><img src="img/minaspao-variacoes.webp" alt="Seis variações do logo: vertical, horizontal, símbolo isolado, negativo sobre azul, monocromático e selo circular" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot third" data-full="img/minaspao-paleta.webp" data-alt="Paleta com Azul Colonial, Casca, Cal, Café e Fubá, e tipografia Young Serif e Figtree" aria-label="Ampliar: Paleta com Azul Colonial, Casca, Cal, Café e Fubá, e tipografia Young Serif e Figtree"><img src="img/minaspao-paleta.webp" alt="Paleta com Azul Colonial, Casca, Cal, Café e Fubá, e tipografia Young Serif e Figtree" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot third" data-full="img/minaspao-diretrizes.webp" data-alt="Diretrizes de uso com área de proteção, tamanhos mínimos e cinco usos incorretos" aria-label="Ampliar: Diretrizes de uso com área de proteção, tamanhos mínimos e cinco usos incorretos"><img src="img/minaspao-diretrizes.webp" alt="Diretrizes de uso com área de proteção, tamanhos mínimos e cinco usos incorretos" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/minaspao-aplicacoes.webp" data-alt="Aplicações: saco de pão kraft, fachada com placa azul e janelas em arco, cartão de visita e post para Instagram" aria-label="Ampliar: Aplicações: saco de pão kraft, fachada com placa azul e janelas em arco, cartão de visita e post para Instagram"><img src="img/minaspao-aplicacoes.webp" alt="Aplicações: saco de pão kraft, fachada com placa azul e janelas em arco, cartão de visita e post para Instagram" width="2400" height="774" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="rita-dantas" data-cat="revitalizacao"><header class="case-head">
+  <p class="label cat">Revitalização de marca</p>
+  <h3 class="case-title">Rita Dantas</h3>
+  <p class="case-sub">Psicóloga · Três direções e sistema visual</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/rita-a.webp" data-alt="Direção A, Flor de singularidades: flor de sete pétalas coloridas ao lado do nome Rita Dantas, com versões, teste de redução e ícones" aria-label="Ampliar: Direção A, Flor de singularidades: flor de sete pétalas coloridas ao lado do nome Rita Dantas, com versões, teste de redução e ícones"><img src="img/rita-a.webp" alt="Direção A, Flor de singularidades: flor de sete pétalas coloridas ao lado do nome Rita Dantas, com versões, teste de redução e ícones" width="2400" height="1573" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>A marca anterior usava um perfil com cérebro, o símbolo mais repetido da psicologia, preenchido por centenas de confetes que viravam ruído em tamanho pequeno. Mantive o que já era dela: o rosa e a ideia de uma mente feita de muitas cores.</p><p>A direção recomendada é uma flor de sete pétalas, cada uma com forma e cor próprias, porque cada pessoa floresce do seu jeito. Como a agenda tem muitas crianças neurodivergentes, a marca foi pensada para ser legível, acolhedora e com pouco ruído visual.</p></div><aside class="spec" aria-label="Ficha técnica de Rita Dantas">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três direções em versões clara, escura e em uma cor</li><li>Teste de redução em 64, 32 e 16 px</li><li>Ícones de app, Instagram e WhatsApp</li><li>Sistema da direção A: proporção de cores, pétalas como ícones, padrão, cartão e post</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#E9446A"></span><span class="sw-name">Rosa</span><span class="sw-hex">#E9446A</span></li><li><span class="chip" style="background:#2D1E3A"></span><span class="sw-name">Ameixa</span><span class="sw-hex">#2D1E3A</span></li><li><span class="chip" style="background:#F2C14E"></span><span class="sw-name">Mel</span><span class="sw-hex">#F2C14E</span></li><li><span class="chip" style="background:#6FB08F"></span><span class="sw-name">Sálvia</span><span class="sw-hex">#6FB08F</span></li><li><span class="chip" style="background:#8E7FD8"></span><span class="sw-name">Lavanda</span><span class="sw-hex">#8E7FD8</span></li><li><span class="chip" style="background:#F4A582"></span><span class="sw-name">Pêssego</span><span class="sw-hex">#F4A582</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Fraunces · Lexend</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/rita-b.webp" data-alt="Direção B, Monograma RD: a letra R desenhada dentro do D, com ponto rosa e folha verde" aria-label="Ampliar: Direção B, Monograma RD: a letra R desenhada dentro do D, com ponto rosa e folha verde"><img src="img/rita-b.webp" alt="Direção B, Monograma RD: a letra R desenhada dentro do D, com ponto rosa e folha verde" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/rita-c.webp" data-alt="Direção C, Perfil em flor: perfil em linha com o cabelo formado por pétalas coloridas" aria-label="Ampliar: Direção C, Perfil em flor: perfil em linha com o cabelo formado por pétalas coloridas"><img src="img/rita-c.webp" alt="Direção C, Perfil em flor: perfil em linha com o cabelo formado por pétalas coloridas" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/rita-sistema.webp" data-alt="Sistema visual da direção A: paleta com proporção de uso, tipografia, sete pétalas como ícones, padrão, cartão de visita e post" aria-label="Ampliar: Sistema visual da direção A: paleta com proporção de uso, tipografia, sete pétalas como ícones, padrão, cartão de visita e post"><img src="img/rita-sistema.webp" alt="Sistema visual da direção A: paleta com proporção de uso, tipografia, sete pétalas como ícones, padrão, cartão de visita e post" width="2400" height="1201" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="retailmind" data-cat="revitalizacao"><header class="case-head">
+  <p class="label cat">Revitalização de marca</p>
+  <h3 class="case-title">RetailMind</h3>
+  <p class="case-sub">Consultoria de varejo · Três direções e sistema visual</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/retail-a.webp" data-alt="Direção A, Gôndola: grade de nove quadrados com um ponto lima, ao lado do nome RetailMind sobre marinho" aria-label="Ampliar: Direção A, Gôndola: grade de nove quadrados com um ponto lima, ao lado do nome RetailMind sobre marinho"><img src="img/retail-a.webp" alt="Direção A, Gôndola: grade de nove quadrados com um ponto lima, ao lado do nome RetailMind sobre marinho" width="2400" height="1500" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O carrinho com circuitos do logo antigo parecia ícone de banco de imagens e se perdia abaixo de 48 px. O marinho com lima, que os clientes já reconhecem, ficou e ganhou tons mais precisos.</p><p>A direção recomendada troca o carrinho por um planograma: uma grade de nove posições, como a gôndola de um supermercado, com um ponto lima no canto. A grade representa o método da consultoria e o ponto representa o insight.</p></div><aside class="spec" aria-label="Ficha técnica de RetailMind">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três direções com versões para fundo claro e escuro</li><li>Teste de redução em 64, 32 e 16 px e ícone de app</li><li>Sistema da direção A: paleta, tipografia, cartão, post, padrão de grade e etiquetas de gôndola</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#0D1B34"></span><span class="sw-name">Tinta</span><span class="sw-hex">#0D1B34</span></li><li><span class="chip" style="background:#1B365F"></span><span class="sw-name">Marinho</span><span class="sw-hex">#1B365F</span></li><li><span class="chip" style="background:#C5EE3F"></span><span class="sw-name">Sinal</span><span class="sw-hex">#C5EE3F</span></li><li><span class="chip" style="background:#F3F5EE"></span><span class="sw-name">Névoa</span><span class="sw-hex">#F3F5EE</span></li><li><span class="chip" style="background:#5A6880"></span><span class="sw-name">Ardósia</span><span class="sw-hex">#5A6880</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Instrument Sans · JetBrains Mono</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/retail-b.webp" data-alt="Direção B, Fluxo: carrinho desenhado em traço contínuo que sobe como seta, sobre fundo lima" aria-label="Ampliar: Direção B, Fluxo: carrinho desenhado em traço contínuo que sobe como seta, sobre fundo lima"><img src="img/retail-b.webp" alt="Direção B, Fluxo: carrinho desenhado em traço contínuo que sobe como seta, sobre fundo lima" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/retail-c.webp" data-alt="Direção C, Ponto de vista: monograma R sólido com um ponto lima no lugar do olho" aria-label="Ampliar: Direção C, Ponto de vista: monograma R sólido com um ponto lima no lugar do olho"><img src="img/retail-c.webp" alt="Direção C, Ponto de vista: monograma R sólido com um ponto lima no lugar do olho" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/retail-sistema.webp" data-alt="Sistema visual da direção A: paleta, tipografia, cartão de visita, post, padrão de grade e etiquetas" aria-label="Ampliar: Sistema visual da direção A: paleta, tipografia, cartão de visita, post, padrão de grade e etiquetas"><img src="img/retail-sistema.webp" alt="Sistema visual da direção A: paleta, tipografia, cartão de visita, post, padrão de grade e etiquetas" width="2400" height="1833" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="kiru" data-cat="identidade"><header class="case-head">
+  <p class="label cat">Identidade visual</p>
+  <h3 class="case-title">KIRU</h3>
+  <p class="case-sub">Estúdio de tatuagem · Logo com samurai e corte em zig-zag</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/kiru-a.webp" data-alt="Conceito A, Kabuto: elmo samurai com crista vermelha sobre o nome KIRU cortado em zig-zag por uma katana" aria-label="Ampliar: Conceito A, Kabuto: elmo samurai com crista vermelha sobre o nome KIRU cortado em zig-zag por uma katana"><img src="img/kiru-a.webp" alt="Conceito A, Kabuto: elmo samurai com crista vermelha sobre o nome KIRU cortado em zig-zag por uma katana" width="2000" height="1400" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O briefing pedia um samurai cortando o nome do estúdio em zig-zag. Em todos os conceitos o nome se parte em duas metades deslocadas, como se a lâmina tivesse acabado de passar.</p><p>São três caminhos: o elmo kabuto sobre o nome, o samurai sacando a katana no movimento do iaido e um selo hanko cortado inteiro. KIRU quer dizer cortar em japonês e é o nome provisório da proposta.</p></div><aside class="spec" aria-label="Ficha técnica de KIRU">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três conceitos de logo</li><li>Versão horizontal em negativo</li><li>Avatar para redes sociais</li><li>Versão monocromática em três tamanhos de redução</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#141414"></span><span class="sw-name">Nanquim</span><span class="sw-hex">#141414</span></li><li><span class="chip" style="background:#C8321E"></span><span class="sw-name">Laca</span><span class="sw-hex">#C8321E</span></li><li><span class="chip" style="background:#EFE9DF"></span><span class="sw-name">Washi</span><span class="sw-hex">#EFE9DF</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Anton · Shippori Mincho B1</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/kiru-b.webp" data-alt="Conceito B, Iaido: samurai diante de um sol vermelho sacando a katana, a lâmina corta o nome KIRU" aria-label="Ampliar: Conceito B, Iaido: samurai diante de um sol vermelho sacando a katana, a lâmina corta o nome KIRU"><img src="img/kiru-b.webp" alt="Conceito B, Iaido: samurai diante de um sol vermelho sacando a katana, a lâmina corta o nome KIRU" width="2000" height="1400" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/kiru-c.webp" data-alt="Conceito C, Hanko: selo vermelho com máscara samurai e o nome KIRU, cortado em zig-zag" aria-label="Ampliar: Conceito C, Hanko: selo vermelho com máscara samurai e o nome KIRU, cortado em zig-zag"><img src="img/kiru-c.webp" alt="Conceito C, Hanko: selo vermelho com máscara samurai e o nome KIRU, cortado em zig-zag" width="2000" height="1400" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/kiru-aplicacoes.webp" data-alt="Aplicações do conceito A: versão horizontal em negativo, avatar circular e versão monocromática" aria-label="Ampliar: Aplicações do conceito A: versão horizontal em negativo, avatar circular e versão monocromática"><img src="img/kiru-aplicacoes.webp" alt="Aplicações do conceito A: versão horizontal em negativo, avatar circular e versão monocromática" width="2400" height="711" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="beatriz-ruiz" data-cat="revitalizacao"><header class="case-head">
+  <p class="label cat">Revitalização de marca</p>
+  <h3 class="case-title">Beatriz Ruiz</h3>
+  <p class="case-sub">Terapeuta ocupacional infantil · Quatro direções</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/beatriz-traco.webp" data-alt="Direção 04, Traço: linha que começa pontilhada, faz um laço e termina num ponto coral, ao lado do nome Beatriz Ruiz" aria-label="Ampliar: Direção 04, Traço: linha que começa pontilhada, faz um laço e termina num ponto coral, ao lado do nome Beatriz Ruiz"><img src="img/beatriz-traco.webp" alt="Direção 04, Traço: linha que começa pontilhada, faz um laço e termina num ponto coral, ao lado do nome Beatriz Ruiz" width="2400" height="1500" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O logo anterior tinha traço fino que desaparecia no avatar, texto rosa com contraste de cerca de 2,2:1 e um quebra-cabeça, símbolo genérico na área e contestado por parte da comunidade autista.</p><p>As quatro direções partem do universo do consultório: o arco-íris de empilhar, peças de montar, um b que abraça um ponto e a linha pontilhada dos exercícios de grafomotricidade. Esta última vira marca e também material de atendimento.</p></div><aside class="spec" aria-label="Ficha técnica de Beatriz Ruiz">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Quatro direções com perfil de Instagram, versão monocromática e assinatura vertical</li><li>Paleta, tipografia e referências por direção</li><li>Padrão de peças e folha de atividade com o traço da marca</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#2F5D50"></span><span class="sw-name">Verde-mata</span><span class="sw-hex">#2F5D50</span></li><li><span class="chip" style="background:#7FA898"></span><span class="sw-name">Sálvia</span><span class="sw-hex">#7FA898</span></li><li><span class="chip" style="background:#E9784A"></span><span class="sw-name">Coral</span><span class="sw-hex">#E9784A</span></li><li><span class="chip" style="background:#22302B"></span><span class="sw-name">Tinta</span><span class="sw-hex">#22302B</span></li><li><span class="chip" style="background:#F3F1EA"></span><span class="sw-name">Linho</span><span class="sw-hex">#F3F1EA</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Young Serif · DM Sans · Fraunces · Bricolage Grotesque · Nunito</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot third" data-full="img/beatriz-arco.webp" data-alt="Direção 01, Arco: arco-íris de empilhar em terracota, mostarda e sálvia com uma bolinha azul no topo" aria-label="Ampliar: Direção 01, Arco: arco-íris de empilhar em terracota, mostarda e sálvia com uma bolinha azul no topo"><img src="img/beatriz-arco.webp" alt="Direção 01, Arco: arco-íris de empilhar em terracota, mostarda e sálvia com uma bolinha azul no topo" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot third" data-full="img/beatriz-blocos.webp" data-alt="Direção 02, Blocos: monograma BR montado com peças geométricas em cores primárias" aria-label="Ampliar: Direção 02, Blocos: monograma BR montado com peças geométricas em cores primárias"><img src="img/beatriz-blocos.webp" alt="Direção 02, Blocos: monograma BR montado com peças geométricas em cores primárias" width="2400" height="1500" loading="lazy" decoding="async"></button><button type="button" class="shot third" data-full="img/beatriz-abraco.webp" data-alt="Direção 03, Abraço: letra b em traço único rosa que envolve um ponto ameixa" aria-label="Ampliar: Direção 03, Abraço: letra b em traço único rosa que envolve um ponto ameixa"><img src="img/beatriz-abraco.webp" alt="Direção 03, Abraço: letra b em traço único rosa que envolve um ponto ameixa" width="2400" height="1500" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="beauty-eyes" data-cat="revitalizacao"><header class="case-head">
+  <p class="label cat">Revitalização de marca</p>
+  <h3 class="case-title">Beauty Eyes Store</h3>
+  <p class="case-sub">Ótica · Três direções de logo e logotipo</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/beauty-b.webp" data-alt="Direção B, Monograma B: letra B formada por uma haste e duas lentes gatinho, com o olho fechado na lente de baixo, ao lado do nome beauty eyes store" aria-label="Ampliar: Direção B, Monograma B: letra B formada por uma haste e duas lentes gatinho, com o olho fechado na lente de baixo, ao lado do nome beauty eyes store"><img src="img/beauty-b.webp" alt="Direção B, Monograma B: letra B formada por uma haste e duas lentes gatinho, com o olho fechado na lente de baixo, ao lado do nome beauty eyes store" width="2400" height="1833" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O logo anterior juntava uma armação gatinho com olho fechado, nariz e boca em traço fino, ao lado de uma fonte script comum em templates. O traço sumia abaixo de 40 px e o rosto puxava a leitura para maquiagem, não para ótica. Mantive o que era mais forte: o olho fechado dentro da armação e o par preto e rosa.</p><p>A direção recomendada é um B feito de uma haste e duas lentes gatinho, com o olho fechado guardado na lente de baixo. Ele funciona sozinho no avatar, na tag de armação e no favicon, e o rosa amadurece para um magenta. As outras duas direções exploram uma ótica boutique em serifa editorial e um retrô pop com o par de óculos piscando.</p></div><aside class="spec" aria-label="Ficha técnica de Beauty Eyes Store">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Diagnóstico da marca atual e referências</li><li>Três direções com versão principal e invertida</li><li>Teste de redução do símbolo até 16 px</li><li>Paleta, tipografia, avatar e aplicações por direção</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#B0164F"></span><span class="sw-name">Magenta</span><span class="sw-hex">#B0164F</span></li><li><span class="chip" style="background:#F9DDE6"></span><span class="sw-name">Blush</span><span class="sw-hex">#F9DDE6</span></li><li><span class="chip" style="background:#1C1620"></span><span class="sw-name">Tinta</span><span class="sw-hex">#1C1620</span></li><li><span class="chip" style="background:#F3EEF2"></span><span class="sw-name">Névoa</span><span class="sw-hex">#F3EEF2</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Outfit · Bodoni Moda · Jost · Bricolage Grotesque</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/beauty-a.webp" data-alt="Direção A, Linha Única: armação gatinho com olho fechado em traço constante e o nome Beauty Eyes em serifa Bodoni" aria-label="Ampliar: Direção A, Linha Única: armação gatinho com olho fechado em traço constante e o nome Beauty Eyes em serifa Bodoni"><img src="img/beauty-a.webp" alt="Direção A, Linha Única: armação gatinho com olho fechado em traço constante e o nome Beauty Eyes em serifa Bodoni" width="2400" height="1833" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/beauty-c.webp" data-alt="Direção C, Retrô Pop: par de óculos gatinho cheio com uma lente piscando, nome em grotesca pesada sobre cereja e manteiga" aria-label="Ampliar: Direção C, Retrô Pop: par de óculos gatinho cheio com uma lente piscando, nome em grotesca pesada sobre cereja e manteiga"><img src="img/beauty-c.webp" alt="Direção C, Retrô Pop: par de óculos gatinho cheio com uma lente piscando, nome em grotesca pesada sobre cereja e manteiga" width="2400" height="1833" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/beauty-diagnostico.webp" data-alt="Diagnóstico do logo antigo, com o que manter e o que mudar, e quatro linhas de referência" aria-label="Ampliar: Diagnóstico do logo antigo, com o que manter e o que mudar, e quatro linhas de referência"><img src="img/beauty-diagnostico.webp" alt="Diagnóstico do logo antigo, com o que manter e o que mudar, e quatro linhas de referência" width="2400" height="1833" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="delirio-ilustrado" data-cat="identidade"><header class="case-head">
+  <p class="label cat">Identidade visual</p>
+  <h3 class="case-title">Delírio Ilustrado</h3>
+  <p class="case-sub">Marca de telas artesanais · Três conceitos de logo</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/delirio-01.webp" data-alt="Conceito 01, Olho Espiral: olho com íris em espiral coral e gota de tinta, nome Delírio em serifa itálica" aria-label="Ampliar: Conceito 01, Olho Espiral: olho com íris em espiral coral e gota de tinta, nome Delírio em serifa itálica"><img src="img/delirio-01.webp" alt="Conceito 01, Olho Espiral: olho com íris em espiral coral e gota de tinta, nome Delírio em serifa itálica" width="2400" height="1600" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Três caminhos para uma marca de telas pintadas à mão. O Olho Espiral traduz o delírio numa íris em espiral, com uma gota de tinta caindo.</p><p>A Moldura que Derrete é uma tela que escorre pela borda de baixo, num aceno a Dalí. A Assinatura e Selo parece pincelada à mão e vira carimbo no verso de cada peça e nas embalagens.</p></div><aside class="spec" aria-label="Ficha técnica de Delírio Ilustrado">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três conceitos com versão principal e negativa</li><li>Símbolo em tamanhos de favicon a etiqueta</li><li>Paleta e tipografia por conceito</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#231C40"></span><span class="sw-name">Noite</span><span class="sw-hex">#231C40</span></li><li><span class="chip" style="background:#E2553A"></span><span class="sw-name">Coral</span><span class="sw-hex">#E2553A</span></li><li><span class="chip" style="background:#F3EDE3"></span><span class="sw-name">Papel</span><span class="sw-hex">#F3EDE3</span></li><li><span class="chip" style="background:#D99A2B"></span><span class="sw-name">Ocre</span><span class="sw-hex">#D99A2B</span></li><li><span class="chip" style="background:#2B3FA8"></span><span class="sw-name">Ultramar</span><span class="sw-hex">#2B3FA8</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Fraunces Italic · Gloock · Instrument Serif · Caveat Brush · DM Sans</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/delirio-02.webp" data-alt="Conceito 02, Moldura que Derrete: tela vermelha que escorre na borda inferior com a letra D" aria-label="Ampliar: Conceito 02, Moldura que Derrete: tela vermelha que escorre na borda inferior com a letra D"><img src="img/delirio-02.webp" alt="Conceito 02, Moldura que Derrete: tela vermelha que escorre na borda inferior com a letra D" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/delirio-03.webp" data-alt="Conceito 03, Assinatura e Selo: nome em pincel azul ultramar e selo circular com monograma Di" aria-label="Ampliar: Conceito 03, Assinatura e Selo: nome em pincel azul ultramar e selo circular com monograma Di"><img src="img/delirio-03.webp" alt="Conceito 03, Assinatura e Selo: nome em pincel azul ultramar e selo circular com monograma Di" width="2400" height="1600" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="glowen-academy" data-cat="identidade"><header class="case-head">
+  <p class="label cat">Identidade visual</p>
+  <h3 class="case-title">Glowen Academy</h3>
+  <p class="case-sub">Escola de Excel · Logo com linguagem de empresa de IA</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/glowen-a.webp" data-alt="Conceito A, Célula ativa: célula selecionada de planilha com uma faísca de IA dentro e o quadradinho de preenchimento no canto, ao lado do nome glowen academy, em versão clara e escura" aria-label="Ampliar: Conceito A, Célula ativa: célula selecionada de planilha com uma faísca de IA dentro e o quadradinho de preenchimento no canto, ao lado do nome glowen academy, em versão clara e escura"><img src="img/glowen-a.webp" alt="Conceito A, Célula ativa: célula selecionada de planilha com uma faísca de IA dentro e o quadradinho de preenchimento no canto, ao lado do nome glowen academy, em versão clara e escura" width="2400" height="1636" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>A Glowen ensina Excel com aulas práticas dentro de uma planilha de verdade e pediu um logo moderno, com cara de empresa de inteligência artificial. O desafio era juntar a familiaridade da planilha com a linguagem enxuta das marcas de IA, sem cair no gradiente genérico.</p><p>O conceito recomendado é a célula ativa: a célula selecionada do Excel, com o quadradinho de preenchimento no canto e uma faísca de IA dentro. Ele continua legível como favicon, onde o quadradinho sai e a faísca cresce. Os outros dois caminhos desenham um G com células de planilha e escrevem o nome como uma fórmula, com o cursor piscando.</p></div><aside class="spec" aria-label="Ficha técnica de Glowen Academy">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três conceitos de logo em versão clara e escura</li><li>Testes de redução do símbolo e avatar</li><li>Aplicações no site, post, perfil, ícone de app e favicon</li><li>Paleta e tipografia</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#0B0F17"></span><span class="sw-name">Ink</span><span class="sw-hex">#0B0F17</span></li><li><span class="chip" style="background:#16C784"></span><span class="sw-name">Glow</span><span class="sw-hex">#16C784</span></li><li><span class="chip" style="background:#F4F5F7"></span><span class="sw-name">Paper</span><span class="sw-hex">#F4F5F7</span></li><li><span class="chip" style="background:#7B61FF"></span><span class="sw-name">Violeta</span><span class="sw-hex">#7B61FF</span></li><li><span class="chip" style="background:#FFB020"></span><span class="sw-name">Âmbar</span><span class="sw-hex">#FFB020</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Sora · Inter · Space Grotesk · JetBrains Mono</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/glowen-b.webp" data-alt="Conceito B, Grade G: letra G montada com células de planilha, uma delas acesa em violeta" aria-label="Ampliar: Conceito B, Grade G: letra G montada com células de planilha, uma delas acesa em violeta"><img src="img/glowen-b.webp" alt="Conceito B, Grade G: letra G montada com células de planilha, uma delas acesa em violeta" width="2400" height="1636" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/glowen-c.webp" data-alt="Conceito C, Fórmula: o nome escrito como fórmula, =glowen, com um cursor âmbar piscando" aria-label="Ampliar: Conceito C, Fórmula: o nome escrito como fórmula, =glowen, com um cursor âmbar piscando"><img src="img/glowen-c.webp" alt="Conceito C, Fórmula: o nome escrito como fórmula, =glowen, com um cursor âmbar piscando" width="2400" height="1636" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/glowen-aplicacoes.webp" data-alt="Aplicações do conceito A: cabeçalho do site, post de feed, perfil do Instagram, ícone de app, favicon, paleta e tipografia" aria-label="Ampliar: Aplicações do conceito A: cabeçalho do site, post de feed, perfil do Instagram, ícone de app, favicon, paleta e tipografia"><img src="img/glowen-aplicacoes.webp" alt="Aplicações do conceito A: cabeçalho do site, post de feed, perfil do Instagram, ícone de app, favicon, paleta e tipografia" width="2400" height="1538" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="salitre" data-cat="identidade"><header class="case-head">
+  <p class="label cat">Identidade visual</p>
+  <h3 class="case-title">Salitre Surf Co.</h3>
+  <p class="case-sub">Confecção de moda surf jovem · Três conceitos de logo e aplicações em vestuário</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/salitre-crista.webp" data-alt="Conceito 01, Crista: onda quebrando desenhada num traço só, com um sol coral, ao lado do nome salitre em caixa baixa" aria-label="Ampliar: Conceito 01, Crista: onda quebrando desenhada num traço só, com um sol coral, ao lado do nome salitre em caixa baixa"><img src="img/salitre-crista.webp" alt="Conceito 01, Crista: onda quebrando desenhada num traço só, com um sol coral, ao lado do nome salitre em caixa baixa" width="2400" height="1600" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Proposta para uma confecção nova de moda surf que queria uma marca atual, com o espírito do surf, da aventura e da liberdade. O ponto de partida foi a peça de roupa: o logo precisa funcionar bordado, em silk, numa etiqueta pequena e em uma cor só.</p><p>São três caminhos: uma onda quebrando desenhada num traço só, um sol listrado com a estética retrô dos anos 70 e um logotipo cortado pela linha d'água, sem desenho de onda. Salitre é o nome provisório da proposta.</p></div><aside class="spec" aria-label="Ficha técnica de Salitre Surf Co.">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Três conceitos com versões para fundo claro e escuro</li><li>Teste de redução do símbolo até 18 px</li><li>Paleta e tipografia por conceito</li><li>Aplicações do conceito 01 em camiseta, patch, etiqueta, tag e Instagram</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#0B2E36"></span><span class="sw-name">Abismo</span><span class="sw-hex">#0B2E36</span></li><li><span class="chip" style="background:#F4F1EA"></span><span class="sw-name">Espuma</span><span class="sw-hex">#F4F1EA</span></li><li><span class="chip" style="background:#FF5A36"></span><span class="sw-name">Coral</span><span class="sw-hex">#FF5A36</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Bricolage Grotesque · DM Mono · Shrikhand · Unbounded</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/salitre-sol.webp" data-alt="Conceito 02, Sol Poente: sol listrado nascendo atrás de duas ondas, sobre o nome Salitre em letra retrô" aria-label="Ampliar: Conceito 02, Sol Poente: sol listrado nascendo atrás de duas ondas, sobre o nome Salitre em letra retrô"><img src="img/salitre-sol.webp" alt="Conceito 02, Sol Poente: sol listrado nascendo atrás de duas ondas, sobre o nome Salitre em letra retrô" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/salitre-linha.webp" data-alt="Conceito 03, Linha d&#39;Água: o nome SALITRE cortado ao meio, com a metade de baixo deslocada em verde-água" aria-label="Ampliar: Conceito 03, Linha d&#39;Água: o nome SALITRE cortado ao meio, com a metade de baixo deslocada em verde-água"><img src="img/salitre-linha.webp" alt="Conceito 03, Linha d&#39;Água: o nome SALITRE cortado ao meio, com a metade de baixo deslocada em verde-água" width="2400" height="1600" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/salitre-aplicacoes.webp" data-alt="Aplicações do conceito 01: camiseta frente e costas, patch bordado, etiqueta de gola, tag de produto e perfil de Instagram" aria-label="Ampliar: Aplicações do conceito 01: camiseta frente e costas, patch bordado, etiqueta de gola, tag de produto e perfil de Instagram"><img src="img/salitre-aplicacoes.webp" alt="Aplicações do conceito 01: camiseta frente e costas, patch bordado, etiqueta de gola, tag de produto e perfil de Instagram" width="2400" height="1600" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="daia" data-cat="editorial"><header class="case-head">
+  <p class="label cat">Capas e ilustração</p>
+  <h3 class="case-title">DAIA</h3>
+  <p class="case-sub">Capa de livro · Ficção distópica, 16 × 23 cm</p>
+</header><div class="split"><div class="media"><button type="button" class="shot portrait" data-full="img/daia-capa-v2.webp" data-alt="Capa de DAIA, de Lívia Arden: androide de perfil com rosto facetado e olhos fechados, a parte de trás da cabeça se desfazendo em fragmentos cristalinos e borboletas violeta e douradas, título em dourado" aria-label="Ampliar: Capa de DAIA, de Lívia Arden: androide de perfil com rosto facetado e olhos fechados, a parte de trás da cabeça se desfazendo em fragmentos cristalinos e borboletas violeta e douradas, título em dourado"><img src="img/daia-capa-v2.webp" alt="Capa de DAIA, de Lívia Arden: androide de perfil com rosto facetado e olhos fechados, a parte de trás da cabeça se desfazendo em fragmentos cristalinos e borboletas violeta e douradas, título em dourado" width="1047" height="1503" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O livro fala de consciência, inteligência artificial e imortalidade. Na capa, uma androide de perfil com o rosto facetado aparece em textura de gravura, com uma luz dourada recortando o rosto e um halo violeta atrás.</p><p>A parte de trás da cabeça se desfaz em fragmentos cristalinos, que viram borboletas geométricas e depois orgânicas. A transformação mostra a passagem da máquina para a vida. Os olhos fechados e os núcleos de luz no corpo representam a consciência.</p></div><aside class="spec" aria-label="Ficha técnica de DAIA">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Capa conceitual em formato 16 × 23 cm</li><li>Título em dourado metálico com ornamento</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#07040D"></span><span class="sw-name">Abismo</span><span class="sw-hex">#07040D</span></li><li><span class="chip" style="background:#5B2A91"></span><span class="sw-name">Violeta</span><span class="sw-hex">#5B2A91</span></li><li><span class="chip" style="background:#9B6FE0"></span><span class="sw-name">Lavanda</span><span class="sw-hex">#9B6FE0</span></li><li><span class="chip" style="background:#E8B04A"></span><span class="sw-name">Ouro</span><span class="sw-hex">#E8B04A</span></li><li><span class="chip" style="background:#F5D58A"></span><span class="sw-name">Luz</span><span class="sw-hex">#F5D58A</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Cormorant Garamond · Montserrat</p></div>
+</aside></div></div></article>
+<article class="case" id="a-coroa-de-cinzas" data-cat="editorial"><header class="case-head">
+  <p class="label cat">Capas e ilustração</p>
+  <h3 class="case-title">A Coroa de Cinzas</h3>
+  <p class="case-sub">Capa de fantasia · Conceito autoral, 14 × 21 cm</p>
+</header><div class="split"><div class="media"><button type="button" class="shot portrait" data-full="img/fantasia-capa-v2.webp" data-alt="Capa de A Coroa de Cinzas, de Dante Alencar: figura encapuzada com cajado aceso diante de uma torre de pedra no alto de um penhasco, sob a lua cheia, com título em dourado" aria-label="Ampliar: Capa de A Coroa de Cinzas, de Dante Alencar: figura encapuzada com cajado aceso diante de uma torre de pedra no alto de um penhasco, sob a lua cheia, com título em dourado"><img src="img/fantasia-capa-v2.webp" alt="Capa de A Coroa de Cinzas, de Dante Alencar: figura encapuzada com cajado aceso diante de uma torre de pedra no alto de um penhasco, sob a lua cheia, com título em dourado" width="1024" height="1536" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Capa conceito de fantasia sombria em acabamento pintado: uma torre de pedra num penhasco diante da lua cheia, montanhas sob a névoa e uma figura encapuzada com o cajado aceso. O título, a saga e o nome do autor foram criados para a peça.</p></div><aside class="spec" aria-label="Ficha técnica de A Coroa de Cinzas">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Capa conceito em formato 14 × 21 cm</li><li>Título, saga e nome do autor criados para a peça</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#060914"></span><span class="sw-name">Noite</span><span class="sw-hex">#060914</span></li><li><span class="chip" style="background:#2A2B50"></span><span class="sw-name">Índigo</span><span class="sw-hex">#2A2B50</span></li><li><span class="chip" style="background:#7C4F50"></span><span class="sw-name">Brasa</span><span class="sw-hex">#7C4F50</span></li><li><span class="chip" style="background:#E2B962"></span><span class="sw-name">Ouro</span><span class="sw-hex">#E2B962</span></li><li><span class="chip" style="background:#F1E1BB"></span><span class="sw-name">Lua</span><span class="sw-hex">#F1E1BB</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Cinzel · Cormorant Garamond</p></div>
+</aside></div></div></article>
+<article class="case" id="cassia" data-cat="editorial"><header class="case-head">
+  <p class="label cat">Capas e ilustração</p>
+  <h3 class="case-title">Cássia</h3>
+  <p class="case-sub">Ilustração personalizada · Quadro 30 × 40 cm</p>
+</header><div class="split split-wide"><div class="media media-2"><button type="button" class="shot portrait" data-full="img/cassia-a.webp" data-alt="Opção A: estrela dourada brilhando acima de um arco-íris pastel entre nuvens, com o nome Cássia em caligrafia" aria-label="Ampliar: Opção A: estrela dourada brilhando acima de um arco-íris pastel entre nuvens, com o nome Cássia em caligrafia"><img src="img/cassia-a.webp" alt="Opção A: estrela dourada brilhando acima de um arco-íris pastel entre nuvens, com o nome Cássia em caligrafia" width="1800" height="2400" loading="lazy" decoding="async"></button><button type="button" class="shot portrait" data-full="img/cassia-b.webp" data-alt="Opção B: estrela dourada aninhada no centro do arco-íris pastel, com o nome Cássia em caligrafia" aria-label="Ampliar: Opção B: estrela dourada aninhada no centro do arco-íris pastel, com o nome Cássia em caligrafia"><img src="img/cassia-b.webp" alt="Opção B: estrela dourada aninhada no centro do arco-íris pastel, com o nome Cássia em caligrafia" width="1800" height="2400" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Arco-íris em seis faixas pastel saindo de nuvens brancas, com uma estrela dourada de pontas arredondadas e o nome em caligrafia delicada.</p><p>São duas leituras para a cliente escolher. Na primeira, a estrela brilha acima do arco e cuida de tudo lá de cima. Na segunda, ela fica aninhada no centro, protegida pelas faixas.</p></div><aside class="spec" aria-label="Ficha técnica de Cássia">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Duas opções de composição em formato 3:4</li><li>Variações de fundo e de cor do nome</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#F3B7B5"></span><span class="sw-name">Rosa</span><span class="sw-hex">#F3B7B5</span></li><li><span class="chip" style="background:#F7CDA9"></span><span class="sw-name">Pêssego</span><span class="sw-hex">#F7CDA9</span></li><li><span class="chip" style="background:#C5E3C6"></span><span class="sw-name">Menta</span><span class="sw-hex">#C5E3C6</span></li><li><span class="chip" style="background:#BBD8EC"></span><span class="sw-name">Céu</span><span class="sw-hex">#BBD8EC</span></li><li><span class="chip" style="background:#D3C5EA"></span><span class="sw-name">Lavanda</span><span class="sw-hex">#D3C5EA</span></li><li><span class="chip" style="background:#E7B95A"></span><span class="sw-name">Dourado</span><span class="sw-hex">#E7B95A</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Great Vibes</p></div>
+</aside></div></div></article>
+<article class="case" id="capas-romance" data-cat="editorial"><header class="case-head">
+  <p class="label cat">Capas e ilustração</p>
+  <h3 class="case-title">Doce Ruína e Maré de Sorte</h3>
+  <p class="case-sub">Capas de e-book · Dark romance e romance de verão, proporção 1,6:1</p>
+</header><div class="split split-wide"><div class="media media-2"><button type="button" class="shot portrait" data-full="img/doce-ruina-capa-v2.webp" data-alt="Capa de Doce Ruína, de Helena Vesper: adaga de prata com uma rosa vermelha no punho e um caule de espinhos enrolado na lâmina, sobre fundo preto texturizado com ornamentos e rosas nas laterais" aria-label="Ampliar: Capa de Doce Ruína, de Helena Vesper: adaga de prata com uma rosa vermelha no punho e um caule de espinhos enrolado na lâmina, sobre fundo preto texturizado com ornamentos e rosas nas laterais"><img src="img/doce-ruina-capa-v2.webp" alt="Capa de Doce Ruína, de Helena Vesper: adaga de prata com uma rosa vermelha no punho e um caule de espinhos enrolado na lâmina, sobre fundo preto texturizado com ornamentos e rosas nas laterais" width="992" height="1586" loading="lazy" decoding="async"></button><button type="button" class="shot portrait" data-full="img/mare-de-sorte-capa-v2.webp" data-alt="Capa de Maré de Sorte, de Clara Avelar: pôr do sol rosado sobre o mar, coqueiro, guarda-sol listrado e duas espreguiçadeiras na areia, com título em script retrô" aria-label="Ampliar: Capa de Maré de Sorte, de Clara Avelar: pôr do sol rosado sobre o mar, coqueiro, guarda-sol listrado e duas espreguiçadeiras na areia, com título em script retrô"><img src="img/mare-de-sorte-capa-v2.webp" alt="Capa de Maré de Sorte, de Clara Avelar: pôr do sol rosado sobre o mar, coqueiro, guarda-sol listrado e duas espreguiçadeiras na areia, com título em script retrô" width="992" height="1586" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Duas capas conceito para uma autora que queria um dark romance e um romance de praia. No dark romance, a adaga representa o perigo e a rosa, o romance. O caule de espinhos enrolado na lâmina prende os dois um ao outro, e o vermelho fica concentrado na rosa, nas pétalas e na gota, para guiar o olhar. A textura de pedra, os ornamentos nas laterais e o título em metal envelhecido dão o peso gótico do gênero.</p><p>A capa de praia tem cara de ilustração pintada de cartaz antigo: céu rosado de fim de tarde, sol se pondo no mar e um título em script retrô com sombra, que se lê bem em miniatura. As duas espreguiçadeiras lado a lado sugerem o casal sem precisar desenhar personagens. Títulos e nomes das autoras foram criados para as peças.</p></div><aside class="spec" aria-label="Ficha técnica de Doce Ruína e Maré de Sorte">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Duas capas conceito de e-book na proporção 1,6:1, padrão da Amazon KDP</li><li>Títulos e pseudônimos criados para as peças</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#130C0C"></span><span class="sw-name">Noite</span><span class="sw-hex">#130C0C</span></li><li><span class="chip" style="background:#8E1424"></span><span class="sw-name">Sangue</span><span class="sw-hex">#8E1424</span></li><li><span class="chip" style="background:#C9A86A"></span><span class="sw-name">Ouro velho</span><span class="sw-hex">#C9A86A</span></li><li><span class="chip" style="background:#D48C7B"></span><span class="sw-name">Rosa-coral</span><span class="sw-hex">#D48C7B</span></li><li><span class="chip" style="background:#3E9A9C"></span><span class="sw-name">Turquesa</span><span class="sw-hex">#3E9A9C</span></li><li><span class="chip" style="background:#F1D3AE"></span><span class="sw-name">Areia</span><span class="sw-hex">#F1D3AE</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Serifa clássica em caixa alta · Script retrô com sombra · Serifa itálica</p></div>
+</aside></div></div></article>
+<article class="case" id="guarana-amazonia" data-cat="publicidade"><header class="case-head">
+  <p class="label cat">Publicidade</p>
+  <h3 class="case-title">Guaraná da Amazônia</h3>
+  <p class="case-sub">Banner de venda · Site, feed e story</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/guarana-banner-v2.webp" data-alt="Banner para site: título Energia que nasce na floresta sobre verde escuro e, à direita, um cacho de guaranás abertos diante de um sol dourado, entre folhas tropicais" aria-label="Ampliar: Banner para site: título Energia que nasce na floresta sobre verde escuro e, à direita, um cacho de guaranás abertos diante de um sol dourado, entre folhas tropicais"><img src="img/guarana-banner-v2.webp" alt="Banner para site: título Energia que nasce na floresta sobre verde escuro e, à direita, um cacho de guaranás abertos diante de um sol dourado, entre folhas tropicais" width="2400" height="900" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O pedido era um banner que vendesse guaraná da Amazônia e passasse energia e naturalidade, para usar online ou impresso. O fruto já tem a imagem mais forte que existe: a casca vermelha que se abre e mostra a semente preta envolta em branco, como um olho.</p><p>O cacho ganhou acabamento botânico de guache, com textura de papel e pincel, volume nas cascas e nas sementes e nervuras nas folhas. Ele aparece diante de um sol dourado, sobre um verde de floresta fechada. A energia fica no título pesado e nos anéis que irradiam do sol. A mesma peça foi adaptada para site, feed e story, com cores ajustáveis para testar variações.</p></div><aside class="spec" aria-label="Ficha técnica de Guaraná da Amazônia">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Banner para site em 1920 × 720 px</li><li>Post para feed do Instagram em 1080 × 1350 px</li><li>Story em 1080 × 1920 px, respeitando as áreas seguras</li><li>Ilustração botânica do cacho de guaraná em PNG com transparência</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#0E3524"></span><span class="sw-name">Floresta</span><span class="sw-hex">#0E3524</span></li><li><span class="chip" style="background:#F2B33D"></span><span class="sw-name">Sol</span><span class="sw-hex">#F2B33D</span></li><li><span class="chip" style="background:#C8281E"></span><span class="sw-name">Guaraná</span><span class="sw-hex">#C8281E</span></li><li><span class="chip" style="background:#F4EBDA"></span><span class="sw-name">Polpa</span><span class="sw-hex">#F4EBDA</span></li><li><span class="chip" style="background:#22693F"></span><span class="sw-name">Folha</span><span class="sw-hex">#22693F</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Bricolage Grotesque · DM Sans</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot half" data-full="img/guarana-feed-v2.webp" data-alt="Post para feed: título em três linhas no alto, benefícios e botão Compre agora à esquerda e o cacho de guaraná no canto inferior direito" aria-label="Ampliar: Post para feed: título em três linhas no alto, benefícios e botão Compre agora à esquerda e o cacho de guaraná no canto inferior direito"><img src="img/guarana-feed-v2.webp" alt="Post para feed: título em três linhas no alto, benefícios e botão Compre agora à esquerda e o cacho de guaraná no canto inferior direito" width="1512" height="1890" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/guarana-story-v2.webp" data-alt="Story: título centralizado no alto, cacho de guaraná no centro e benefícios com o botão Compre agora embaixo" aria-label="Ampliar: Story: título centralizado no alto, cacho de guaraná no centro e benefícios com o botão Compre agora embaixo"><img src="img/guarana-story-v2.webp" alt="Story: título centralizado no alto, cacho de guaraná no centro e benefícios com o botão Compre agora embaixo" width="1188" height="2112" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="treino-de-arrepiar" data-cat="publicidade"><header class="case-head">
+  <p class="label cat">Publicidade</p>
+  <h3 class="case-title">Treino de Arrepiar</h3>
+  <p class="case-sub">Academia · Campanha de Halloween para site, feed e story</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/halloween-site-v2.webp" data-alt="Banner de site: chamada Treino de Arrepiar, abóbora-kettlebell pintada em guache diante de uma lua roxa e bloco verde-limão com XX% OFF" aria-label="Ampliar: Banner de site: chamada Treino de Arrepiar, abóbora-kettlebell pintada em guache diante de uma lua roxa e bloco verde-limão com XX% OFF"><img src="img/halloween-site-v2.webp" alt="Banner de site: chamada Treino de Arrepiar, abóbora-kettlebell pintada em guache diante de uma lua roxa e bloco verde-limão com XX% OFF" width="2400" height="800" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>Banner de Halloween para uma academia divulgar uma oferta para novos alunos e pacotes de aulas. O briefing pedia abóboras, morcegos e teias, mas num clima convidativo, sem assustar.</p><p>A peça gira em torno de uma abóbora que também é um kettlebell: a alça vira o cabo, e a abóbora sorri usando uma faixa de suor. A chamada brinca com o medo sem assustar, e a frase de apoio troca o "gostosuras ou travessuras" por um convite para sair do sofá. A abóbora foi pintada em guache e fica apoiada no bloco da oferta, levando o olhar direto para o desconto. Uma textura leve de impressão por cima dá às peças um acabamento de cartaz. O mesmo sistema se adapta ao feed, ao story e ao topo do site.</p></div><aside class="spec" aria-label="Ficha técnica de Treino de Arrepiar">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Banner para site em 1920 × 640 px</li><li>Post para feed do Instagram em 1080 × 1350 px</li><li>Story em 1080 × 1920 px, respeitando as áreas seguras</li><li>Mascote abóbora-kettlebell pintado em guache</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#140B20"></span><span class="sw-name">Noite</span><span class="sw-hex">#140B20</span></li><li><span class="chip" style="background:#2A1842"></span><span class="sw-name">Lua</span><span class="sw-hex">#2A1842</span></li><li><span class="chip" style="background:#FF7A1A"></span><span class="sw-name">Abóbora</span><span class="sw-hex">#FF7A1A</span></li><li><span class="chip" style="background:#C6F432"></span><span class="sw-name">Limão</span><span class="sw-hex">#C6F432</span></li><li><span class="chip" style="background:#FFF4E8"></span><span class="sw-name">Creme</span><span class="sw-hex">#FFF4E8</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Anton · Barlow Condensed · Barlow</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot full" data-full="img/halloween-formatos-v2.webp" data-alt="Post para feed e story lado a lado, com a abóbora-kettlebell pintada em guache sorrindo apoiada no bloco da oferta" aria-label="Ampliar: Post para feed e story lado a lado, com a abóbora-kettlebell pintada em guache sorrindo apoiada no bloco da oferta"><img src="img/halloween-formatos-v2.webp" alt="Post para feed e story lado a lado, com a abóbora-kettlebell pintada em guache sorrindo apoiada no bloco da oferta" width="2400" height="1500" loading="lazy" decoding="async"></button></div></article>
+<article class="case" id="estacao-09" data-cat="eventos"><header class="case-head">
+  <p class="label cat">Stands e eventos</p>
+  <h3 class="case-title">Estação 09</h3>
+  <p class="case-sub">Stand de marca fitness em prova HYROX · 4 paredes em lona</p>
+</header><div class="gallery"><button type="button" class="shot full" data-full="img/stand-mockup.webp" data-alt="Mockup do stand em perspectiva: parede esquerda preta com o mapa da prova, fundo claro com a frase Corra. Empurre. Puxe. Não pare. e parede direita laranja com 8/8 Terminei." aria-label="Ampliar: Mockup do stand em perspectiva: parede esquerda preta com o mapa da prova, fundo claro com a frase Corra. Empurre. Puxe. Não pare. e parede direita laranja com 8/8 Terminei."><img src="img/stand-mockup.webp" alt="Mockup do stand em perspectiva: parede esquerda preta com o mapa da prova, fundo claro com a frase Corra. Empurre. Puxe. Não pare. e parede direita laranja com 8/8 Terminei." width="2400" height="650" loading="lazy" decoding="async"></button></div><div class="case-body"><div class="prose"><p>O briefing pedia a arte de um stand de marca fitness em um evento HYROX: duas paredes de 10 × 3,01 m e duas laterais de 3,01 × 3,01 m, impressas em lona. A prova tem oito estações, então o stand se apresenta como a nona: a estação que faltava.</p><p>Por dentro, o stand conta a prova da esquerda para a direita. A lateral esquerda é a largada, com o mapa das oito estações. O fundo traz a frase principal e uma faixa com a sequência de corridas e estações. A lateral direita é a chegada, um ponto de foto com o 8/8 e a faixa quadriculada. A parede externa, voltada para o corredor, usa um 09 gigante para ser lida de longe. O que importa fica acima de 1,10 m, porque balcão e produtos costumam ocupar a parte de baixo.</p></div><aside class="spec" aria-label="Ficha técnica de Estação 09">
+  <div class="spec-block"><h4 class="label">Entregas</h4><ul class="deliv"><li>Arte das quatro paredes em escala 1:10, pronta para lona</li><li>Conceito e textos do stand</li><li>Vista planificada das paredes internas</li><li>Mockup em perspectiva para apresentação</li></ul></div>
+  <div class="spec-block"><h4 class="label">Paleta</h4><ul class="swatches"><li><span class="chip" style="background:#121212"></span><span class="sw-name">Asfalto</span><span class="sw-hex">#121212</span></li><li><span class="chip" style="background:#ECE8DF"></span><span class="sw-name">Giz</span><span class="sw-hex">#ECE8DF</span></li><li><span class="chip" style="background:#FF5B14"></span><span class="sw-name">Laranja</span><span class="sw-hex">#FF5B14</span></li></ul></div>
+  <div class="spec-block"><h4 class="label">Tipografia</h4><p class="fonts">Anton · Barlow Condensed</p></div>
+</aside></div><div class="gallery"><button type="button" class="shot full" data-full="img/stand-planificada.webp" data-alt="Paredes internas planificadas lado a lado: esquerda com o mapa da prova, fundo com a frase principal e a faixa de estações 01 a 08, direita com 8/8 Terminei." aria-label="Ampliar: Paredes internas planificadas lado a lado: esquerda com o mapa da prova, fundo com a frase principal e a faixa de estações 01 a 08, direita com 8/8 Terminei."><img src="img/stand-planificada.webp" alt="Paredes internas planificadas lado a lado: esquerda com o mapa da prova, fundo com a frase principal e a faixa de estações 01 a 08, direita com 8/8 Terminei." width="2400" height="451" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/stand-esquerda.webp" data-alt="Parede esquerda: Largada, Mapa da prova, com as oito estações e suas distâncias" aria-label="Ampliar: Parede esquerda: Largada, Mapa da prova, com as oito estações e suas distâncias"><img src="img/stand-esquerda.webp" alt="Parede esquerda: Largada, Mapa da prova, com as oito estações e suas distâncias" width="1200" height="1200" loading="lazy" decoding="async"></button><button type="button" class="shot half" data-full="img/stand-direita.webp" data-alt="Parede direita: 8/8 Terminei, faixa quadriculada de chegada, espaço para logo e QR code" aria-label="Ampliar: Parede direita: 8/8 Terminei, faixa quadriculada de chegada, espaço para logo e QR code"><img src="img/stand-direita.webp" alt="Parede direita: 8/8 Terminei, faixa quadriculada de chegada, espaço para logo e QR code" width="1200" height="1200" loading="lazy" decoding="async"></button><button type="button" class="shot full" data-full="img/stand-externa.webp" data-alt="Parede externa: 09 gigante em laranja e a frase A estação que faltava sobre fundo preto" aria-label="Ampliar: Parede externa: 09 gigante em laranja e a frase A estação que faltava sobre fundo preto"><img src="img/stand-externa.webp" alt="Parede externa: 09 gigante em laranja e a frase A estação que faltava sobre fundo preto" width="2400" height="723" loading="lazy" decoding="async"></button></div></article>
+  </div>
+
+  <section class="about" id="sobre" aria-labelledby="t-sobre">
+    <div class="wrap">
+      <div class="about-grid">
+        <h2 class="sec-title" id="t-sobre">Sobre</h2>
+        <div class="prose">
+          <p>Trabalho com marketing e design há alguns anos, e o que mais me interessa nessa combinação é o espaço entre as duas coisas: onde uma estratégia precisa virar algo visual, concreto, que comunique de verdade.</p>
+          <p>Tenho formação em Design pela ESPM-RJ, pós em UX Design pela PUC-RS e Master em Marketing Estratégico pela ESPM-RJ. Na prática, isso se traduz em conseguir transitar bem entre briefing, conceito, interface e campanha sem perder o fio.</p>
+        </div>
+      </div>
+      <ol class="steps" aria-label="Como trabalho">
+        <li><h3>Briefing</h3><p>Conversamos sobre o projeto: objetivo, público, prazo e onde a peça vai ser usada.</p></li>
+        <li><h3>Orçamento</h3><p>Envio uma proposta com escopo, prazo, valor e número de rodadas de ajuste. O trabalho começa quando você aprova.</p></li>
+        <li><h3>Primeira entrega</h3><p>Apresento a primeira versão com as ideias principais já aplicadas.</p></li>
+        <li><h3>Ajustes</h3><p>Você aprova ou pede mudanças, dentro das rodadas combinadas.</p></li>
+        <li><h3>Segunda entrega</h3><p>Versão refinada com os ajustes, pronta para a aprovação final.</p></li>
+        <li><h3>Arquivos finais</h3><p>Entrego nos formatos certos para gráfica, site, redes ou desenvolvimento.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contato" aria-labelledby="t-contato">
+    <svg class="mods-big" viewBox="0 0 40 32" aria-hidden="true"><rect x="3" y="3" width="34" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+    <div class="wrap">
+      <h2 class="contact-title" id="t-contato">Me conta o que você precisa criar.</h2>
+      <p class="contact-lead">Marca, aplicativo, capa, campanha ou stand. Respondo com prazo e proposta.</p>
+      <dl class="channels">
+        <div><dt>E-mail</dt><dd><a href="mailto:matheusdsdesign@gmail.com">matheusdsdesign@gmail.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5521973715174" target="_blank" rel="noopener">(21) 97371-5174</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/matheusdantass/" target="_blank" rel="noopener">linkedin.com/in/matheusdantass</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="label">Matheus D.S / Design · Rio de Janeiro</p>
+    <p class="label">Ideia · Forma · Presença</p>
+  </div>
+</footer>
+
+<dialog class="pm" id="pm" aria-label="Projeto">
+  <div class="pm-bar">
+    <div class="wrap pm-bar-in">
+      <span class="label" id="pm-count"></span>
+      <div class="pm-actions">
+        <button type="button" class="lb-btn pm-btn" id="pm-prev" aria-label="Projeto anterior"><span aria-hidden="true">‹</span><span class="pm-w" aria-hidden="true"> Anterior</span></button>
+        <button type="button" class="lb-btn pm-btn" id="pm-next" aria-label="Próximo projeto"><span class="pm-w" aria-hidden="true">Próximo </span><span aria-hidden="true">›</span></button>
+        <button type="button" class="lb-btn pm-btn" id="pm-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap pm-body" id="pm-body"></div>
+  <div class="pm-cta">
+    <div class="wrap pm-cta-in">
+      <p class="pm-cta-text">Gostou deste trabalho? Me conta o que você precisa criar.</p>
+      <a class="pm-cta-btn" href="#contato" id="pm-contact">Falar comigo</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lb" id="lb" aria-label="Imagem ampliada">
+  <div class="lb-bar">
+    <span class="lb-count" id="lb-count"></span>
+    <button type="button" class="lb-btn" id="lb-close">Fechar</button>
+  </div>
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-foot">
+    <p class="lb-cap" id="lb-cap"></p>
+    <div class="lb-nav">
+      <button type="button" class="lb-btn" id="lb-prev" aria-label="Imagem anterior">‹</button>
+      <button type="button" class="lb-btn" id="lb-next" aria-label="Próxima imagem">›</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // Categorias e painel de projeto
+  var CATS = [
+    { id: 'digital', label: 'Produto digital' },
+    { id: 'identidade', label: 'Identidade visual' },
+    { id: 'revitalizacao', label: 'Revitalização de marca' },
+    { id: 'editorial', label: 'Capas e ilustração' },
+    { id: 'publicidade', label: 'Publicidade' },
+    { id: 'eventos', label: 'Stands e eventos' }
+  ];
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.index .card'));
+  var store = document.getElementById('cases');
+  var catsEl = document.getElementById('cats');
+  var catView = document.getElementById('cat-view');
+  var listView = document.getElementById('list-view');
+  var listTitle = document.getElementById('list-title');
+  var hint = document.getElementById('works-hint');
+  var pm = document.getElementById('pm');
+  var pmBody = document.getElementById('pm-body');
+  var pmCount = document.getElementById('pm-count');
+  var current = null, currentCat = null, opener = null;
+
+  function cardsOf(cat) { return cards.filter(function (c) { return c.getAttribute('data-cat') === cat; }); }
+  function idOf(card) { return card.querySelector('a').getAttribute('href').slice(1); }
+  function labelOf(cat) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === cat) return CATS[i].label; return ''; }
+  function plural(n) { return n + (n === 1 ? ' projeto' : ' projetos'); }
+
+  CATS.forEach(function (c, i) {
+    var list = cardsOf(c.id);
+    if (!list.length) return;
+    var first = list[0];
+    var li = document.createElement('li');
+    li.className = 'cat-item';
+    li.style.animationDelay = (i * 0.05) + 's';
+    li.innerHTML =
+      '<button type="button" class="cat-btn" data-cat="' + c.id + '">' +
+        '<span class="cat-frame' + (list.length > 1 ? ' stack' : '') + '"><img src="' + first.querySelector('img').getAttribute('src') + '" alt="" width="1200" height="900"></span>' +
+        '<span class="cat-name">' + c.label + '</span>' +
+        '<span class="cat-meta">' + plural(list.length) + '<span class="cat-go" aria-hidden="true">' + (list.length > 1 ? 'Ver todos' : 'Ver projeto') + ' →</span></span>' +
+      '</button>';
+    catsEl.appendChild(li);
+  });
+
+  function showCats() {
+    listView.hidden = true; catView.hidden = false;
+    hint.textContent = cards.length + ' trabalhos em ' + catsEl.children.length + ' categorias';
+    currentCat = null;
+  }
+  function showList(cat) {
+    var list = cardsOf(cat);
+    cards.forEach(function (c) { c.hidden = c.getAttribute('data-cat') !== cat; });
+    listTitle.textContent = labelOf(cat);
+    hint.textContent = plural(list.length);
+    catView.hidden = true; listView.hidden = false;
+    currentCat = cat;
+    listTitle.focus({ preventScroll: true });
+    var top = document.getElementById('trabalhos').getBoundingClientRect().top;
+    if (top < 0) document.getElementById('trabalhos').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openProject(id, from) {
+    var art = document.getElementById(id);
+    if (!art || !art.classList.contains('case')) return;
+    if (current && current !== art) store.appendChild(current);
+    current = art;
+    currentCat = art.getAttribute('data-cat');
+    pmBody.appendChild(art);
+    var siblings = cardsOf(currentCat);
+    var pos = siblings.map(idOf).indexOf(id);
+    pmCount.textContent = labelOf(currentCat) + (siblings.length > 1 ? ' · ' + (pos + 1) + ' de ' + siblings.length : '');
+    document.getElementById('pm-prev').hidden = siblings.length < 2;
+    document.getElementById('pm-next').hidden = siblings.length < 2;
+    if (from) opener = from;
+    if (!pm.open) { if (typeof pm.showModal === 'function') pm.showModal(); else pm.setAttribute('open', ''); }
+    pm.scrollTop = 0;
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function step(d) {
+    var ids = cardsOf(currentCat).map(idOf);
+    var i = ids.indexOf(current.id);
+    openProject(ids[(i + d + ids.length) % ids.length]);
+  }
+  function closeProject() { if (pm.open) pm.close(); }
+
+  catsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.cat-btn'); if (!b) return;
+    var cat = b.getAttribute('data-cat');
+    var list = cardsOf(cat);
+    if (list.length === 1) openProject(idOf(list[0]), b);
+    else showList(cat);
+  });
+  document.getElementById('back-btn').addEventListener('click', function () {
+    showCats();
+    var first = catsEl.querySelector('.cat-btn'); if (first) first.focus({ preventScroll: true });
+  });
+  cards.forEach(function (c) {
+    c.querySelector('a').addEventListener('click', function (e) {
+      e.preventDefault();
+      openProject(idOf(c), c.querySelector('a'));
+    });
+  });
+  document.getElementById('pm-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('pm-next').addEventListener('click', function () { step(1); });
+  document.getElementById('pm-close').addEventListener('click', closeProject);
+  document.getElementById('pm-contact').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeProject();
+    document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+  });
+  pm.addEventListener('close', function () {
+    if (current) { store.appendChild(current); current = null; }
+    try { history.replaceState(null, '', '#trabalhos'); } catch (e) {}
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    opener = null;
+  });
+
+  showCats();
+  var h = (location.hash || '').slice(1);
+  if (h) {
+    var target = document.getElementById(h);
+    if (target && target.classList.contains('case')) {
+      var cat = target.getAttribute('data-cat');
+      if (cardsOf(cat).length > 1) showList(cat);
+      openProject(h);
+    }
+  }
+
+  // Lightbox
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbCount = document.getElementById('lb-count');
+  var set = [], idx = 0, title = '';
+  function show(i) {
+    idx = (i + set.length) % set.length;
+    var s = set[idx];
+    lbImg.src = s.getAttribute('data-full');
+    lbImg.alt = s.getAttribute('data-alt');
+    lbCap.textContent = s.getAttribute('data-alt');
+    lbCount.textContent = title + ' · ' + (idx + 1) + ' de ' + set.length;
+    var multi = set.length > 1;
+    document.getElementById('lb-prev').hidden = !multi;
+    document.getElementById('lb-next').hidden = !multi;
+  }
+  document.addEventListener('click', function (e) {
+    var shot = e.target.closest && e.target.closest('.shot');
+    if (!shot) return;
+    var art = shot.closest('.case');
+    set = Array.prototype.slice.call(art.querySelectorAll('.shot'));
+    title = art.querySelector('.case-title').textContent;
+    show(set.indexOf(shot));
+    if (typeof lb.showModal === 'function') { lb.showModal(); }
+    else { window.open(shot.getAttribute('data-full'), '_blank'); }
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  });
+  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+})();
+</script>
+
+</body></html>
