@@ -1,5 +1,15 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Matheus DS Design</title>
+<meta name="description" content="Portfólio de Matheus D.S, designer no Rio de Janeiro: identidade visual, aplicativos e interfaces, capas e ilustração, campanhas e stands para eventos.">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Matheus DS Design">
+<meta property="og:title" content="Matheus DS Design">
+<meta property="og:description" content="Portfólio de Matheus D.S, designer no Rio de Janeiro: identidade visual, aplicativos e interfaces, capas e ilustração, campanhas e stands para eventos.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Ao publicar, incluir og:url e og:image com o endereço completo de img/og-capa.png -->
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -368,6 +378,8 @@ a { color: inherit; }
   .steps, .channels { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap top-in">
@@ -684,6 +696,7 @@ a { color: inherit; }
   var pmBody = document.getElementById('pm-body');
   var pmCount = document.getElementById('pm-count');
   var current = null, currentCat = null, opener = null;
+  var nav = { v: 'cats' }, goingBack = false;
 
   function cardsOf(cat) { return cards.filter(function (c) { return c.getAttribute('data-cat') === cat; }); }
   function idOf(card) { return card.querySelector('a').getAttribute('href').slice(1); }
@@ -718,12 +731,54 @@ a { color: inherit; }
     hint.textContent = plural(list.length);
     catView.hidden = true; listView.hidden = false;
     currentCat = cat;
-    listTitle.focus({ preventScroll: true });
-    var top = document.getElementById('trabalhos').getBoundingClientRect().top;
-    if (top < 0) document.getElementById('trabalhos').scrollIntoView({ behavior: 'smooth' });
   }
 
-  function openProject(id, from) {
+  // Navegação: cada tela (categorias, lista, projeto, imagem) é uma entrada do
+  // histórico, para o botão voltar do navegador fechar a tela em vez de sair do site
+  function isCase(id) { var el = id && document.getElementById(id); return !!el && el.classList.contains('case'); }
+  function under(cat) { return cardsOf(cat).length > 1 ? { v: 'list', cat: cat } : { v: 'cats' }; }
+  function catOf(id) { return document.getElementById(id).getAttribute('data-cat'); }
+  function parentOf(s) {
+    if (s.v === 'shot') return { v: 'project', id: s.id };
+    if (s.v === 'project') return under(catOf(s.id));
+    return { v: 'cats' };
+  }
+  function baseOf(s) { while (s.v === 'shot' || s.v === 'project') s = parentOf(s); return { v: s.v, cat: s.cat }; }
+  function go(s, replace, hash) {
+    var url = hash || (s.id ? '#' + s.id : '#trabalhos');
+    s.pushed = replace ? !!nav.pushed : true;
+    try { history[replace ? 'replaceState' : 'pushState'](s, '', url); } catch (e) { s.pushed = false; }
+    nav = s;
+    render();
+  }
+  function goUp() {
+    if (goingBack) return;
+    if (nav.pushed) { goingBack = true; history.back(); }
+    else go(parentOf(nav), true);
+  }
+  function render() {
+    var base = baseOf(nav);
+    if (base.v === 'list') { if (listView.hidden || currentCat !== base.cat) showList(base.cat); }
+    else if (catView.hidden) showCats();
+    if (nav.v !== 'shot' && lb.open) lb.close();
+    if (nav.v === 'project' || nav.v === 'shot') {
+      if (!pm.open || !current || current.id !== nav.id) openProject(nav.id);
+    } else if (pm.open) pm.close();
+    if (nav.v === 'shot') openShot(nav.i);
+  }
+  window.addEventListener('popstate', function (e) {
+    goingBack = false;
+    if (e.state && e.state.v) nav = e.state;
+    else {
+      // Clique em link do menu ou endereço editado à mão
+      var id = location.hash.slice(1);
+      nav = isCase(id) ? { v: 'project', id: id } : baseOf(nav);
+      try { history.replaceState(nav, ''); } catch (err) {}
+    }
+    render();
+  });
+
+  function openProject(id) {
     var art = document.getElementById(id);
     if (!art || !art.classList.contains('case')) return;
     if (current && current !== art) store.appendChild(current);
@@ -735,60 +790,48 @@ a { color: inherit; }
     pmCount.textContent = labelOf(currentCat) + (siblings.length > 1 ? ' · ' + (pos + 1) + ' de ' + siblings.length : '');
     document.getElementById('pm-prev').hidden = siblings.length < 2;
     document.getElementById('pm-next').hidden = siblings.length < 2;
-    if (from) opener = from;
     if (!pm.open) { if (typeof pm.showModal === 'function') pm.showModal(); else pm.setAttribute('open', ''); }
     pm.scrollTop = 0;
-    try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
   function step(d) {
     var ids = cardsOf(currentCat).map(idOf);
     var i = ids.indexOf(current.id);
-    openProject(ids[(i + d + ids.length) % ids.length]);
+    go({ v: 'project', id: ids[(i + d + ids.length) % ids.length] }, true);
   }
-  function closeProject() { if (pm.open) pm.close(); }
 
   catsEl.addEventListener('click', function (e) {
     var b = e.target.closest('.cat-btn'); if (!b) return;
     var cat = b.getAttribute('data-cat');
     var list = cardsOf(cat);
-    if (list.length === 1) openProject(idOf(list[0]), b);
-    else showList(cat);
+    if (list.length === 1) { opener = b; go({ v: 'project', id: idOf(list[0]) }); return; }
+    go({ v: 'list', cat: cat });
+    listTitle.focus({ preventScroll: true });
+    var works = document.getElementById('trabalhos');
+    if (works.getBoundingClientRect().top < 0) works.scrollIntoView({ behavior: 'smooth' });
   });
-  document.getElementById('back-btn').addEventListener('click', function () {
-    showCats();
-    var first = catsEl.querySelector('.cat-btn'); if (first) first.focus({ preventScroll: true });
-  });
+  document.getElementById('back-btn').addEventListener('click', goUp);
   cards.forEach(function (c) {
     c.querySelector('a').addEventListener('click', function (e) {
       e.preventDefault();
-      openProject(idOf(c), c.querySelector('a'));
+      opener = c.querySelector('a');
+      go({ v: 'project', id: idOf(c) });
     });
   });
   document.getElementById('pm-prev').addEventListener('click', function () { step(-1); });
   document.getElementById('pm-next').addEventListener('click', function () { step(1); });
-  document.getElementById('pm-close').addEventListener('click', closeProject);
+  document.getElementById('pm-close').addEventListener('click', goUp);
   document.getElementById('pm-contact').addEventListener('click', function (e) {
     e.preventDefault();
-    closeProject();
+    go(baseOf(nav), true, '#contato');
     document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
   });
   pm.addEventListener('close', function () {
+    if (pm.open) return;
     if (current) { store.appendChild(current); current = null; }
-    try { history.replaceState(null, '', '#trabalhos'); } catch (e) {}
+    if (nav.v === 'project') goUp(); // fechado pela tecla Esc
     if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
     opener = null;
   });
-
-  showCats();
-  var h = (location.hash || '').slice(1);
-  if (h) {
-    var target = document.getElementById(h);
-    if (target && target.classList.contains('case')) {
-      var cat = target.getAttribute('data-cat');
-      if (cardsOf(cat).length > 1) showList(cat);
-      openProject(h);
-    }
-  }
 
   // Lightbox
   var lb = document.getElementById('lb');
@@ -810,22 +853,41 @@ a { color: inherit; }
   document.addEventListener('click', function (e) {
     var shot = e.target.closest && e.target.closest('.shot');
     if (!shot) return;
+    if (typeof lb.showModal !== 'function') { window.open(shot.getAttribute('data-full'), '_blank'); return; }
     var art = shot.closest('.case');
-    set = Array.prototype.slice.call(art.querySelectorAll('.shot'));
-    title = art.querySelector('.case-title').textContent;
-    show(set.indexOf(shot));
-    if (typeof lb.showModal === 'function') { lb.showModal(); }
-    else { window.open(shot.getAttribute('data-full'), '_blank'); }
+    go({ v: 'shot', id: art.id, i: Array.prototype.indexOf.call(art.querySelectorAll('.shot'), shot) });
   });
-  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
-  document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
-  document.getElementById('lb-next').addEventListener('click', function () { show(idx + 1); });
-  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) lb.close(); });
+  function openShot(i) {
+    set = Array.prototype.slice.call(current.querySelectorAll('.shot'));
+    title = current.querySelector('.case-title').textContent;
+    show(i);
+    if (!lb.open) lb.showModal();
+  }
+  function stepShot(d) { go({ v: 'shot', id: nav.id, i: (idx + d + set.length) % set.length }, true); }
+  document.getElementById('lb-close').addEventListener('click', goUp);
+  document.getElementById('lb-prev').addEventListener('click', function () { stepShot(-1); });
+  document.getElementById('lb-next').addEventListener('click', function () { stepShot(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-stage')) goUp(); });
   lb.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepShot(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepShot(1); }
   });
-  lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+  lb.addEventListener('close', function () {
+    if (lb.open) return;
+    lbImg.removeAttribute('src');
+    if (nav.v === 'shot') goUp(); // fechado pela tecla Esc
+  });
+
+  // Estado inicial: o do histórico (ao recarregar) ou o projeto indicado no link
+  showCats();
+  var saved = null, h = location.hash.slice(1);
+  try { saved = history.state; } catch (e) {}
+  if (saved && saved.v) nav = saved;
+  else {
+    if (isCase(h)) nav = { v: 'project', id: h };
+    try { history.replaceState(nav, ''); } catch (e) {}
+  }
+  render();
 })();
 </script>
 
