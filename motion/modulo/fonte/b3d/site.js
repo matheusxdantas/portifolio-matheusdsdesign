@@ -1,0 +1,3 @@
+// Fotografa o site atual para as telas do estudio (proporcao do monitor) e do stand
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:900},deviceScaleFactor:2,colorScheme:'light'});
+await p.goto('file://'+path.resolve(__dirname,'../../../../index.html'));await p.waitForTimeout(2500);await p.screenshot({path:__dirname+'/../site_d.png',clip:{x:0,y:0,width:1280,height:771}});await p.mouse.wheel(0,700);await p.waitForTimeout(1200);await p.screenshot({path:__dirname+'/../site_d2.png'});await b.close()})()

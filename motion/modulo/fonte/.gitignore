@@ -1,0 +1,11 @@
+v/
+out/
+hi/
+seq/
+*.pyc
+__pycache__/
+site_d*.png
+home.png
+mo_*.html
+ui_*.html
+home_a.html
